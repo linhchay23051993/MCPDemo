@@ -24,4 +24,18 @@
     <color name="register_back_btn_bg">#FFF4F4F5</color>
     <color name="register_ripple_neutral">#1F18181B</color>
     <color name="register_error">#FFDC2626</color>
+
+    <!-- Home Screen Palette (from Figma "home") -->
+    <color name="home_avatar_stroke">#FFC7D2FE</color>
+    <color name="home_logout_bg">#FFFEF2F2</color>
+    <color name="home_ripple_danger">#1FDC2626</color>
+    <color name="home_hero_pill_bg">#29FFFFFF</color>
+    <color name="home_hero_pill_secondary_bg">#1FFFFFFF</color>
+    <color name="home_hero_subtitle">#FFE0E7FF</color>
+    <color name="home_hero_divider">#2EFFFFFF</color>
+    <color name="home_status_online">#FF34D399</color>
+    <color name="home_success">#FF059669</color>
+    <color name="home_success_soft">#FFECFDF5</color>
+    <color name="home_warning">#FFD97706</color>
+    <color name="home_warning_soft">#FFFFFBEB</color>
 </resources>

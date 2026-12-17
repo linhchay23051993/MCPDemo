@@ -4,6 +4,7 @@
 > **Test Suites:**
 > - `app/src/test/java/com/example/mcpdemo/register/RegisterValidatorTest.kt`
 > - `app/src/test/java/com/example/mcpdemo/login/LoginValidatorTest.kt`
+> - `app/src/test/java/com/example/mcpdemo/home/HomeDashboardLogicTest.kt`
 > - `app/src/test/java/com/example/mcpdemo/ExampleUnitTest.kt`  
 > **Gradle Task:** `:app:testDebugUnitTest`
 
@@ -33,7 +34,22 @@
 
 ---
 
-## 3. Baseline Sanity (`ExampleUnitTest`)
+## 3. Ma trận ca kiểm thử — Trang chủ (`HomeDashboardLogicTest`)
+
+| ID | Test Case | Đầu vào | Kết quả mong đợi | Trạng thái |
+| :--- | :--- | :--- | :--- | :--- |
+| TC-HOME-01 | Khung giờ lời chào & các giá trị biên | Giờ `0, 4, 5, 11, 12, 17, 18, 23, 29, -1` | Trả đúng `MORNING` (5–11), `AFTERNOON` (12–17), `EVENING` (còn lại) | PASS |
+| TC-HOME-02 | Tên hiển thị ưu tiên họ tên nhập sẵn | `"  Nguyễn   Văn   A  "` + email | `"Nguyễn Văn A"` (đã trim và gộp khoảng trắng) | PASS |
+| TC-HOME-03 | Suy ra tên hiển thị từ email khi chưa có họ tên | `"   "`, `"  nguyen.van_linh-dev@example.com  "` | `"Nguyen Van Linh Dev"` | PASS |
+| TC-HOME-04 | Fallback khi tên & email trống hoặc toàn ký tự phân tách | `null`/`"   "` và `""`/`"... @example.com"` | `"Người dùng"` | PASS |
+| TC-HOME-05 | Tạo chữ viết tắt Avatar (`resolveInitials`) | `"Nguyễn Văn A"`, `"linh"`, `"a"`, `"   "` | `"NA"`, `"LI"`, `"A"`, `"U"` | PASS |
+| TC-HOME-06 | Khởi tạo `HomeUserProfile` từ email & `rememberMe` | `"  linh.nguyen@example.com  "`, `rememberMe = true` | `displayName="Linh Nguyen"`, `initials="LN"`, email đã trim | PASS |
+| TC-HOME-07 | Tính tổng thống kê công việc (`calculateSummary`) | Danh sách 4 mục (2 hoàn thành, 2 đang xử lý) & danh sách rỗng | `HomeSummary(4, 2, 2)` và `HomeSummary(0, 0, 0)` | PASS |
+| TC-HOME-08 | Tìm kiếm & lọc trạng thái kết hợp (`filterActivities`) | Lọc `ALL`/`COMPLETED`/`IN_PROGRESS`, tìm hoa/thường theo tiêu đề & mô tả, kết hợp không khớp | Trả chính xác danh sách khớp hoặc rỗng khi không khớp | PASS |
+
+---
+
+## 4. Baseline Sanity (`ExampleUnitTest`)
 
 | ID | Test Case | Đầu vào | Kết quả mong đợi | Trạng thái |
 | :--- | :--- | :--- | :--- | :--- |
@@ -41,7 +57,7 @@
 
 ---
 
-## 4. Kết quả chạy gần nhất
-- **Command:** `:app:testDebugUnitTest`
-- **Result:** `11 passed, 0 skipped, 0 failed`
+## 5. Kết quả chạy gần nhất
+- **Command:** `:app:testDebugUnitTest --rerun-tasks`
+- **Result:** `19 passed, 0 skipped, 0 failed`
 - **Artifact:** Xem thêm tại `reports/latest-test-summary.md`

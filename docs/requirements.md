@@ -1,7 +1,7 @@
 # Product Requirements Document (PRD)
 
 > **Owner:** `product-agent`  
-> **Active Features:** Màn hình Đăng ký (`register`) & Màn hình Đăng nhập (`login`)  
+> **Active Features:** Màn hình Đăng ký (`register`), Màn hình Đăng nhập (`login`) & Màn hình Trang chủ (`home`)  
 > **Platform:** Android (minSdk 24, targetSdk 37, Material 3)
 
 ---
@@ -81,14 +81,67 @@ Cho phép người dùng đã có tài khoản (hoặc vừa hoàn tất đăng 
 - **Focused:** Ô đang nhập chuyển viền `1.5dp`, icon và label sang màu primary `#4F46E5`.
 - **Error:** Hiển thị thông báo lỗi đỏ `#DC2626` bên dưới trường lỗi, tự focus & cuộn tới trường lỗi đầu tiên; lỗi tự biến mất ngay khi người dùng chỉnh sửa nội dung.
 - **Loading:** Vô hiệu hóa `btnLogin` và `btnGoogle`, đổi chữ nút thành *"Đang đăng nhập…"*, hiện `progressLogin`.
-- **Success:** Ẩn loading, hiển thị `MaterialAlertDialog` xác nhận đăng nhập thành công (hiển thị email và trạng thái ghi nhớ đăng nhập).
+- **Success:** Ẩn loading, điều hướng trực tiếp sang màn hình **Trang chủ (`HomeActivity`)** kèm email, tên hiển thị (nếu có) và trạng thái `rememberMe` (`CLEAR_TASK`).
 
-### 6. Tiêu chí nghiệm thu (Acceptance Criteria)
+### 6. Tiêu chí nghiệm thu (Acceptance Criteria — Login)
 - [x] Giao diện màn hình Đăng nhập khớp đặc tả thiết kế Figma `login` (đồng bộ phong cách Material 3 với màn hình Đăng ký).
 - [x] Sau khi đăng ký thành công ở màn hình Đăng ký, ứng dụng tự động chuyển sang màn hình Đăng nhập, điền sẵn email vừa đăng ký và hiển thị thông báo chào mừng.
 - [x] Nhấn *"Đăng nhập"* ở chân màn hình Đăng ký chuyển sang màn hình Đăng nhập; nhấn *"Đăng ký ngay"* hoặc nút quay lại ở màn hình Đăng nhập quay về màn hình Đăng ký.
 - [x] Focus ô nhập đổi màu viền, icon và label sang `#4F46E5`; chỉnh sửa trường đang lỗi sẽ xóa lỗi tức thì.
 - [x] Gửi form rỗng hoặc sai định dạng hiển thị đúng thông báo lỗi và tự focus vào trường lỗi đầu tiên.
-- [x] Gửi form hợp lệ hiển thị trạng thái loading rồi mở dialog xác nhận đăng nhập thành công.
+- [x] Gửi form hợp lệ hiển thị trạng thái loading rồi chuyển trực tiếp sang màn hình Trang chủ (`HomeActivity`).
 - [x] Nút bật/tắt mật khẩu hoạt động chính xác; *"Quên mật khẩu?"* mở dialog hỗ trợ; *"Tiếp tục với Google"* hiển thị Snackbar phản hồi.
 - [x] Nội dung hiển thị gọn gàng với Edge-to-Edge, không bị che bởi status bar, thanh điều hướng (3 nút hoặc cử chỉ) hay bàn phím ảo.
+
+---
+
+## Phần C: Màn hình Trang chủ sau đăng nhập (`home`)
+
+### 1. Mục tiêu tính năng
+Cung cấp màn hình Trang chủ (`HomeActivity`) trực quan, hiện đại theo chuẩn Material 3 ngay sau khi người dùng đăng nhập thành công. Người dùng có thể xem nhanh thông tin phiên đăng nhập, tổng quan công việc, tìm kiếm & lọc hoạt động gần đây theo trạng thái, truy cập các tiện ích nhanh, chuyển đổi tab điều hướng đáy và đăng xuất an toàn quay lại màn hình Đăng nhập.
+
+### 2. Luồng điều hướng (Navigation Flow)
+1. **Từ Đăng nhập -> Trang chủ:**
+   - Sau khi `LoginActivity` xác thực thành công và kết thúc trạng thái loading, ứng dụng mở `HomeActivity` kèm `EXTRA_USER_EMAIL`, `EXTRA_USER_NAME` (tùy chọn từ màn hình Đăng ký) và `EXTRA_REMEMBER_ME`, với cờ `FLAG_ACTIVITY_NEW_TASK or FLAG_ACTIVITY_CLEAR_TASK` để không quay ngược lại màn hình Đăng nhập khi bấm Back.
+2. **Từ Trang chủ -> Đăng xuất -> Đăng nhập:**
+   - Người dùng nhấn nút Đăng xuất (`btnLogout`) ở thanh trên cùng hoặc trong hộp thoại thông tin tài khoản (tab *Cá nhân*).
+   - Hiển thị `MaterialAlertDialog` xác nhận: *"Đăng xuất tài khoản?"*.
+   - Nếu chọn **Đăng xuất**: xóa phiên và mở `LoginActivity` (`CLEAR_TASK`, tự điền lại email nếu `rememberMe == true`, kèm Snackbar *"Đã đăng xuất thành công"*).
+
+### 3. Danh sách thành phần giao diện (`activity_home.xml`)
+1. **Header Bar:**
+   - Trái: Avatar tròn `44 × 44dp` (`tvAvatarInitials`, nền `#EEF2FF`, chữ viết tắt `#4F46E5`), lời chào theo khung giờ (`tvGreeting`: sáng/chiều/tối) và tên hiển thị (`tvUserName`).
+   - Phải: Nút thông báo tròn `40 × 40dp` (`btnNotification`, icon `ic_bell` + chấm đỏ chưa đọc `vNotificationDot`) và nút đăng xuất tròn `40 × 40dp` (`btnLogout`, nền `#FEF2F2`, icon `ic_log_out` màu `#DC2626`).
+2. **Hero Overview Card (`cardHeroSummary`, nền `#4F46E5`, bo góc `20dp`):**
+   - Hàng trên: Badge trạng thái *"Đang hoạt động"* (chấm xanh `#10B981`) và badge *"Ghi nhớ: Có / Không"*.
+   - Email người dùng (`tvUserEmail`).
+   - Đường kẻ mờ phân cách và 3 cột thống kê: **Tổng công việc** (`tvStatTotal`), **Hoàn thành** (`tvStatCompleted`), **Đang xử lý** (`tvStatInProgress`).
+3. **Thanh tìm kiếm (`etSearch`, nền `#FFFFFF`, bo góc `12dp`, viền `#E4E4E7`):**
+   - Leading icon `ic_search`, hint *"Tìm kiếm hoạt động…"*, nút xóa nhanh (`btnClearSearch`) hiện khi có nội dung.
+4. **Tiện ích nhanh (4 nút trong lưới ngang đều nhau):**
+   - **Tạo mới** (`btnActionCreate`, `ic_plus_circle`, badge `#EEF2FF`)
+   - **Lịch trình** (`btnActionSchedule`, `ic_calendar`, badge `#ECFDF5`)
+   - **Báo cáo** (`btnActionReport`, `ic_bar_chart`, badge `#FFFBEB`)
+   - **Cài đặt** (`btnActionSettings`, `ic_settings`, badge `#F4F4F5`)
+5. **Hoạt động gần đây:**
+   - Tiêu đề *"Hoạt động gần đây"* + số lượng hiển thị (`tvActivityCount`).
+   - 3 nút lọc trạng thái: **Tất cả** (`chipFilterAll`), **Hoàn thành** (`chipFilterCompleted`), **Đang xử lý** (`chipFilterInProgress`).
+   - Danh sách thẻ hoạt động (`llActivityList`, mỗi item dùng `item_home_activity.xml`) gồm icon trạng thái, tiêu đề, mô tả + thời gian và nhãn trạng thái màu ngữ nghĩa.
+   - Trạng thái rỗng (`tvEmptyActivities`): *"Không tìm thấy hoạt động phù hợp"* khi từ khóa hoặc bộ lọc không có kết quả.
+6. **Bottom Navigation Bar (`bottomNav`):**
+   - 4 mục: **Trang chủ**, **Khám phá**, **Thông báo**, **Cá nhân** — đồng bộ indicator `#EEF2FF` và màu active `#4F46E5`, hỗ trợ đầy đủ bottom system bar inset cho cả thanh điều hướng 3 nút lẫn cử chỉ.
+
+### 4. Quy tắc nghiệp vụ (`HomeDashboardLogic`)
+- **Lời chào theo khung giờ (`greetingPeriodForHour`):** `05–11` -> Buổi sáng, `12–17` -> Buổi chiều, các giờ còn lại (`18–23`, `00–04`) -> Buổi tối.
+- **Tên hiển thị (`resolveDisplayName`):** Ưu tiên `explicitName.trim()`; nếu trống thì tách phần trước `@` của email theo `.`, `_`, `-`, `+` và viết hoa chữ cái đầu từng từ; nếu vẫn rỗng trả về `"Người dùng"`.
+- **Chữ viết tắt Avatar (`resolveInitials`):** Lấy ký tự đầu của từ đầu và từ cuối (viết hoa); nếu chỉ có 1 từ thì lấy tối đa 2 ký tự đầu; nếu trống trả về `"U"`.
+- **Thống kê (`calculateSummary`):** Đếm chính xác tổng số, số `COMPLETED`, số `IN_PROGRESS`.
+- **Tìm kiếm & lọc (`filterActivities`):** Lọc theo `ActivityFilter` (`ALL`, `COMPLETED`, `IN_PROGRESS`) kết hợp tìm kiếm không phân biệt hoa thường trên cả `title` và `subtitle` (tự `trim()` query).
+
+### 5. Tiêu chí nghiệm thu (Acceptance Criteria — Home)
+- [x] Đăng nhập hợp lệ từ `LoginActivity` tự động chuyển sang `HomeActivity` hiển thị đúng tên, chữ viết tắt avatar, email và trạng thái ghi nhớ đăng nhập.
+- [x] Giao diện `HomeActivity` khớp thiết kế Figma `home` (bảng màu Indigo `#4F46E5`, nền `#FBFBFF`, card trắng bo góc, khoảng cách hài hòa).
+- [x] Tìm kiếm theo từ khóa và chuyển đổi 3 bộ lọc (*Tất cả / Hoàn thành / Đang xử lý*) cập nhật danh sách chính xác tức thì, có hiển thị trạng thái rỗng khi không khớp.
+- [x] 4 tiện ích nhanh, nút thông báo và 4 tab Bottom Navigation phản hồi mượt mà.
+- [x] Bấm Đăng xuất mở hộp thoại xác nhận; xác nhận đăng xuất quay về `LoginActivity` sạch sẽ.
+- [x] Edge-to-Edge hiển thị chuẩn xác: header không đè status bar, Bottom Navigation không bị thanh điều hướng 3 nút hoặc cử chỉ che khuất, không crash trong logcat.

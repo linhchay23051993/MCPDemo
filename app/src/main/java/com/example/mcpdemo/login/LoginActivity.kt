@@ -17,8 +17,10 @@ import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
+import com.example.mcpdemo.MainActivity
 import com.example.mcpdemo.R
 import com.example.mcpdemo.databinding.ActivityLoginBinding
+import com.example.mcpdemo.home.HomeActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputEditText
@@ -31,6 +33,7 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
     private var isSubmitting = false
+    private var registeredFullName: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -126,13 +129,18 @@ class LoginActivity : AppCompatActivity() {
 
         binding.tvRegisterAction.setOnClickListener {
             hideKeyboard()
+            if (isTaskRoot) {
+                startActivity(Intent(this, MainActivity::class.java))
+            }
             finish()
         }
     }
 
     private fun applyInitialExtras() {
         val prefilledEmail = intent.getStringExtra(EXTRA_EMAIL).orEmpty().trim()
+        registeredFullName = intent.getStringExtra(EXTRA_FULL_NAME)?.trim()?.ifEmpty { null }
         val fromRegister = intent.getBooleanExtra(EXTRA_FROM_REGISTER, false)
+        val fromLogout = intent.getBooleanExtra(EXTRA_FROM_LOGOUT, false)
 
         if (prefilledEmail.isNotEmpty()) {
             binding.etEmail.setText(prefilledEmail)
@@ -146,6 +154,14 @@ class LoginActivity : AppCompatActivity() {
                     binding.root,
                     R.string.login_msg_from_register,
                     Snackbar.LENGTH_LONG
+                ).show()
+            }
+        } else if (fromLogout) {
+            binding.root.post {
+                Snackbar.make(
+                    binding.root,
+                    R.string.login_msg_from_logout,
+                    Snackbar.LENGTH_SHORT
                 ).show()
             }
         }
@@ -214,22 +230,16 @@ class LoginActivity : AppCompatActivity() {
             delay(800.milliseconds)
             setSubmittingState(false)
 
-            val rememberStatus = getString(
-                if (form.rememberMe) R.string.login_remember_status_yes else R.string.login_remember_status_no
-            )
-            MaterialAlertDialogBuilder(this@LoginActivity)
-                .setTitle(R.string.dialog_login_success_title)
-                .setMessage(
-                    getString(
-                        R.string.dialog_login_success_message,
-                        form.email.trim(),
-                        rememberStatus
-                    )
-                )
-                .setPositiveButton(R.string.dialog_close) { dialog, _ ->
-                    dialog.dismiss()
-                }
-                .show()
+            val homeIntent = HomeActivity.createIntent(
+                context = this@LoginActivity,
+                email = form.email.trim(),
+                displayName = registeredFullName,
+                rememberMe = form.rememberMe
+            ).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            }
+            startActivity(homeIntent)
+            finish()
         }
     }
 
@@ -263,17 +273,25 @@ class LoginActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_EMAIL = "com.example.mcpdemo.login.EXTRA_EMAIL"
+        const val EXTRA_FULL_NAME = "com.example.mcpdemo.login.EXTRA_FULL_NAME"
         const val EXTRA_FROM_REGISTER = "com.example.mcpdemo.login.EXTRA_FROM_REGISTER"
+        const val EXTRA_FROM_LOGOUT = "com.example.mcpdemo.login.EXTRA_FROM_LOGOUT"
 
         fun createIntent(
             context: Context,
             prefilledEmail: String? = null,
-            fromRegister: Boolean = false
+            prefilledFullName: String? = null,
+            fromRegister: Boolean = false,
+            fromLogout: Boolean = false
         ): Intent = Intent(context, LoginActivity::class.java).apply {
             if (!prefilledEmail.isNullOrBlank()) {
                 putExtra(EXTRA_EMAIL, prefilledEmail.trim())
             }
+            if (!prefilledFullName.isNullOrBlank()) {
+                putExtra(EXTRA_FULL_NAME, prefilledFullName.trim())
+            }
             putExtra(EXTRA_FROM_REGISTER, fromRegister)
+            putExtra(EXTRA_FROM_LOGOUT, fromLogout)
         }
     }
 }

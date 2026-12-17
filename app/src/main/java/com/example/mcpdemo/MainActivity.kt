@@ -295,11 +295,13 @@ class MainActivity : AppCompatActivity() {
             setSubmittingState(false)
 
             val registeredEmail = form.email.trim()
+            val registeredFullName = form.fullName.trim()
             resetForm()
             startActivity(
                 LoginActivity.createIntent(
                     context = this@MainActivity,
                     prefilledEmail = registeredEmail,
+                    prefilledFullName = registeredFullName,
                     fromRegister = true
                 )
             )

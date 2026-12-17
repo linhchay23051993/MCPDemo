@@ -30,6 +30,13 @@
             android:label="@string/login_title"
             android:theme="@style/Theme.MCPDemo"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".home.HomeActivity"
+            android:exported="false"
+            android:label="@string/home_title"
+            android:theme="@style/Theme.MCPDemo"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

@@ -1,10 +1,10 @@
-# Latest Test & QA Summary
+# Latest Automated Unit Test Summary
 
-- **Feature:** `login` + điều hướng sau đăng ký thành công (`MainActivity` → `LoginActivity`)
-- **Figma Design:** `MNQgbOQu0kpXpkzYs4GDGZ` (`node-id=1:2`)
-- **Build Task:** `:app:assembleDebug` — **SUCCESS**
-- **Unit Test Task:** `:app:testDebugUnitTest` — **11 passed, 0 skipped, 0 failed**
-  - `LoginValidatorTest`: 6/6 passed
-  - `RegisterValidatorTest`: 4/4 passed
-  - `ExampleUnitTest`: 1/1 passed
-- **Device QA (`emulator-5554` / Pixel 7 Pro):** **PASS** (xem chi tiết tại `docs/qa-report.md` và ảnh chụp kiểm thử tại `reports/login-qa-log.md` / `reports/screenshots/login/`)
+- **Task:** `:app:testDebugUnitTest --rerun-tasks`
+- **Status:** `PASSED` (`19 passed, 0 skipped, 0 failed`)
+- **Suites Executed:**
+  - `com.example.mcpdemo.register.RegisterValidatorTest` (4 tests)
+  - `com.example.mcpdemo.login.LoginValidatorTest` (6 tests)
+  - `com.example.mcpdemo.home.HomeDashboardLogicTest` (8 tests)
+  - `com.example.mcpdemo.ExampleUnitTest` (1 test)
+- **Build Gate (`:app:assembleDebug`):** `PASSED`

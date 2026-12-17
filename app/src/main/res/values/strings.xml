@@ -89,4 +89,75 @@
     <string name="dialog_login_success_message">Chào mừng quay trở lại!\n\nEmail: %1$s\nGhi nhớ đăng nhập: %2$s</string>
     <string name="login_remember_status_yes">Có</string>
     <string name="login_remember_status_no">Không</string>
+    <string name="login_msg_from_logout">Đã đăng xuất thành công.</string>
+
+    <!-- Home Screen UI -->
+    <string name="home_title">Trang chủ</string>
+    <string name="home_greeting_morning">Chào buổi sáng,</string>
+    <string name="home_greeting_afternoon">Chào buổi chiều,</string>
+    <string name="home_greeting_evening">Chào buổi tối,</string>
+    <string name="home_default_user_name">Người dùng</string>
+    <string name="home_notification_cd">Thông báo</string>
+    <string name="home_logout_cd">Đăng xuất</string>
+    <string name="home_clear_search_cd">Xóa từ khóa tìm kiếm</string>
+    <string name="home_search_icon_cd">Biểu tượng tìm kiếm</string>
+    <string name="home_activity_icon_cd">Biểu tượng trạng thái hoạt động</string>
+
+    <string name="home_status_active">Đang hoạt động</string>
+    <string name="home_remember_badge">Ghi nhớ: %1$s</string>
+    <string name="home_hero_caption">Tổng quan hoạt động hôm nay của bạn</string>
+    <string name="home_stat_total">Tổng cộng</string>
+    <string name="home_stat_completed">Hoàn thành</string>
+    <string name="home_stat_in_progress">Đang xử lý</string>
+
+    <string name="home_search_hint">Tìm kiếm hoạt động…</string>
+    <string name="home_section_quick_actions">Tiện ích nhanh</string>
+    <string name="home_action_create">Tạo mới</string>
+    <string name="home_action_schedule">Lịch trình</string>
+    <string name="home_action_report">Báo cáo</string>
+    <string name="home_action_settings">Cài đặt</string>
+
+    <string name="home_section_recent_activities">Hoạt động gần đây</string>
+    <string name="home_activity_count">%1$d mục</string>
+    <string name="home_filter_all">Tất cả</string>
+    <string name="home_filter_completed">Hoàn thành</string>
+    <string name="home_filter_in_progress">Đang xử lý</string>
+    <string name="home_empty_activities">Không tìm thấy hoạt động phù hợp</string>
+
+    <string name="home_activity_status_completed">Hoàn thành</string>
+    <string name="home_activity_status_in_progress">Đang xử lý</string>
+    <string name="home_activity_meta_format">%1$s • %2$s</string>
+
+    <!-- Home Sample Activities -->
+    <string name="home_sample_1_title">Cập nhật hồ sơ cá nhân</string>
+    <string name="home_sample_1_subtitle">Tài khoản</string>
+    <string name="home_sample_1_time">Vừa xong</string>
+    <string name="home_sample_2_title">Xác thực bảo mật 2 lớp</string>
+    <string name="home_sample_2_subtitle">Bảo mật</string>
+    <string name="home_sample_2_time">Hôm nay, 14:20</string>
+    <string name="home_sample_3_title">Đồng bộ lịch làm việc</string>
+    <string name="home_sample_3_subtitle">Lịch trình</string>
+    <string name="home_sample_3_time">Hôm nay, 10:15</string>
+    <string name="home_sample_4_title">Xem báo cáo tuần này</string>
+    <string name="home_sample_4_subtitle">Báo cáo</string>
+    <string name="home_sample_4_time">Hôm qua, 17:45</string>
+
+    <!-- Home Bottom Navigation & Feedback -->
+    <string name="home_nav_home">Trang chủ</string>
+    <string name="home_nav_explore">Khám phá</string>
+    <string name="home_nav_notifications">Thông báo</string>
+    <string name="home_nav_profile">Cá nhân</string>
+
+    <string name="home_msg_action_clicked">Đã mở tiện ích: %1$s</string>
+    <string name="home_msg_notification">Bạn có 2 thông báo mới chưa đọc</string>
+    <string name="home_msg_activity_selected">%1$s (%2$s)</string>
+    <string name="home_msg_tab_explore">Đang xem mục Khám phá</string>
+    <string name="home_msg_tab_notifications">Đang xem mục Thông báo</string>
+
+    <string name="dialog_profile_title">Thông tin tài khoản</string>
+    <string name="dialog_profile_message">Họ tên: %1$s\nEmail: %2$s\nGhi nhớ đăng nhập: %3$s</string>
+    <string name="dialog_logout_title">Đăng xuất tài khoản?</string>
+    <string name="dialog_logout_message">Bạn có chắc chắn muốn đăng xuất khỏi tài khoản %1$s không?</string>
+    <string name="dialog_logout_confirm">Đăng xuất</string>
+    <string name="dialog_cancel">Hủy</string>
 </resources>
