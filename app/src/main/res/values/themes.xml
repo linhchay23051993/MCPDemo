@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.MCPDemo" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/register_primary</item>
+        <item name="colorOnPrimary">@color/register_on_primary</item>
+        <item name="colorPrimaryContainer">@color/register_primary_soft</item>
+        <item name="colorSurface">@color/register_bg</item>
+        <item name="colorOnSurface">@color/register_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/register_on_surface_variant</item>
+        <item name="colorOutline">@color/register_outline</item>
+        <item name="colorError">@color/register_error</item>
+        <item name="android:windowBackground">@color/register_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="RegisterFieldLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/register_on_surface_variant</item>
+        <item name="android:textSize">12sp</item>
+        <item name="lineHeight">16sp</item>
+    </style>
+
+    <style name="RegisterTextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="hintEnabled">false</item>
+        <item name="boxBackgroundColor">@color/register_surface</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxStrokeColor">@color/selector_input_stroke</item>
+        <item name="boxStrokeErrorColor">@color/register_error</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.5dp</item>
+        <item name="startIconTint">@color/selector_input_icon_tint</item>
+        <item name="endIconTint">@color/register_icon_inactive</item>
+        <item name="errorEnabled">false</item>
+        <item name="errorIconDrawable">@null</item>
+        <item name="errorTextColor">@color/register_error</item>
+    </style>
+
+    <style name="RegisterTextInputEditText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/register_on_surface</item>
+        <item name="android:textColorHint">@color/register_placeholder</item>
+        <item name="android:singleLine">true</item>
+    </style>
+</resources>
