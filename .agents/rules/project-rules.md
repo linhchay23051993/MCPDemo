@@ -33,3 +33,4 @@ description: Core repository conventions, documentation gates, Gradle hygiene, a
 ## 5. Quality Gates
 - Never declare a task complete until `:app:assembleDebug` and `:app:testDebugUnitTest` succeed cleanly.
 - Prefer Android Studio MCP tools (`studio_read_file`, `studio_write_file`, `studio_replace_file_content`, `studio_gradle_build`, `studio_deploy`) over raw shell commands for editing and building.
+- **Git Push Confirmation Gate (`.agents/rules/git-rules.md`):** After finishing any feature, bug fix, or code change and completing unit tests, always ask the user: *"Bạn có muốn push code không? (Yes / No)"*. Only commit and push if the user answers **Yes**; do not push if **No**.

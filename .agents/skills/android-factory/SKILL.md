@@ -36,6 +36,7 @@ Before starting Stage 1, read the workspace rules:
 - `.agents/rules/java-rules.md`
 - `.agents/rules/ui-rules.md`
 - `.agents/rules/testing-rules.md`
+- `.agents/rules/git-rules.md`
 
 Check the user request for:
 - **Feature/Screen name** (used for Figma file/frame name and layout filename, e.g., `register` -> `activity_register.xml`).
@@ -98,3 +99,4 @@ Report concisely to the user with:
 - Links to modified/created code and doc files
 - Build & Unit Test summary
 - QA Verdict (`PASS` / `FAIL`) on target device
+- Mandatory Git Push Confirmation (per `.agents/rules/git-rules.md`): end by asking **"Bạn có muốn push code không? (Yes / No)"** and only commit & push if the user answers **Yes**.
